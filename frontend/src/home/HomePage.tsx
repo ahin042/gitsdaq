@@ -1,23 +1,14 @@
-import { useEffect, useState, type MouseEvent, type SubmitEvent } from 'react'
-import { loadStock } from '../api/stockStore.ts'
+import { useState, type SubmitEvent } from 'react'
 import { Logo } from '../layout/Logo.tsx'
 import { normalizeLogin } from '../routing/login.ts'
-import { stockPath } from '../routing/route.ts'
 import { HeroCandles } from './HeroCandles.tsx'
 import { useOpenStock } from './useOpenStock.ts'
 import './HomePage.css'
-
-const SAMPLE_LOGIN = 'ahin042'
 
 export function HomePage() {
   const [input, setInput] = useState('')
   const [invalid, setInvalid] = useState(false)
   const { opening, open } = useOpenStock()
-
-  // 샘플은 누르자마자 보이도록 미리 받아 둔다
-  useEffect(() => {
-    void loadStock(SAMPLE_LOGIN)
-  }, [])
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -26,15 +17,6 @@ export function HomePage() {
     if (login !== null) {
       void open(login)
     }
-  }
-
-  function openSample(event: MouseEvent<HTMLAnchorElement>) {
-    // 새 탭으로 여는 클릭은 브라우저에 맡긴다
-    if (event.metaKey || event.ctrlKey || event.shiftKey) {
-      return
-    }
-    event.preventDefault()
-    void open(SAMPLE_LOGIN)
   }
 
   return (
@@ -73,9 +55,6 @@ export function HomePage() {
             GitHub 아이디를 확인해 주세요. 영문, 숫자, 하이픈(-)만 쓸 수 있습니다.
           </p>
         )}
-        <a className="home-sample" href={stockPath(SAMPLE_LOGIN)} onClick={openSample}>
-          샘플 먼저 보기
-        </a>
       </main>
       <footer className="home-footer">
         <p>공개된 활동만 사용하며, 로그인은 필요 없습니다.</p>
