@@ -7,7 +7,8 @@ spring:
   http:
     clients:
       connect-timeout: 3s
-      read-timeout: 10s
+      # 활동이 많은 계정은 GitHub가 답하는 데 10초를 넘기기도 한다
+      read-timeout: 20s
 
 github:
   graphql-url: https://api.github.com/graphql
