@@ -1,0 +1,15 @@
+.result {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.result-main {
+  flex: 1;
+  padding: 48px var(--page-padding);
+}
+
+.result-main h1 {
+  font-size: 28px;
+  font-weight: 500;
+}
