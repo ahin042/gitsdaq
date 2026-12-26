@@ -1,0 +1,122 @@
+.report {
+  flex: 1;
+  padding: 29px var(--page-padding) 32px;
+}
+
+.report h1 {
+  height: 250px;
+  font-size: inherit;
+}
+
+.report-label {
+  display: block;
+  color: var(--theme-muted);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.report-opinion {
+  display: block;
+  margin: -13px 0 0 -0.055em;
+  font-size: 184px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.report-opinion[data-long='true'] {
+  margin-top: 14px;
+  font-size: 148px;
+}
+
+.report[data-opinion='BUY'] .report-opinion {
+  color: var(--color-up);
+}
+
+.report-phrase {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
+.report-rows {
+  width: min(500px, 100%);
+  margin: 42px 0 0;
+}
+
+.report-rows div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--theme-rule);
+}
+
+.report-rows dt {
+  color: var(--theme-muted);
+  font-size: 18px;
+}
+
+.report-rows dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.report-rows [data-tone='up'] {
+  color: var(--color-up);
+}
+
+.report-rows [data-tone='down'] {
+  color: var(--color-down);
+}
+
+.report-notice {
+  margin-top: 16px;
+  color: var(--theme-muted);
+  font-size: 14px;
+}
+
+@media (width < 900px) {
+  .report {
+    padding-top: 40px;
+  }
+
+  .report h1 {
+    height: auto;
+    margin-bottom: 16px;
+  }
+
+  .report-label {
+    font-size: 20px;
+  }
+
+  .report-opinion {
+    margin-top: 0;
+    font-size: min(140px, 36vw);
+  }
+
+  .report-opinion[data-long='true'] {
+    margin-top: 0;
+    font-size: min(120px, 21vw);
+  }
+
+  .report-phrase {
+    font-size: 22px;
+  }
+
+  .report-rows {
+    margin-top: 28px;
+  }
+
+  .report-rows dt {
+    font-size: 16px;
+  }
+
+  .report-rows dd {
+    font-size: 18px;
+  }
+}
