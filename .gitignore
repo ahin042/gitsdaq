@@ -2,8 +2,7 @@
 .env
 .env.*
 !.env.example
-application-local.yml
-application-local.properties
+application-local.*
 
 # 백엔드 (Gradle, Java)
 .gradle/
