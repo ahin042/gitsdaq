@@ -140,7 +140,8 @@ class GitHubContributionClientTest {
 
     private static GitHubContributionClient createClient(RestClient.Builder builder, String token) {
         var properties = new GitHubProperties(URI.create(URL), token);
-        return new GitHubContributionClient(new GitHubClientConfig().gitHubRestClient(builder, properties), properties);
+        RestClient restClient = new GitHubClientConfig().gitHubRestClient(builder, properties);
+        return new GitHubContributionClient(new GitHubGraphQlClient(restClient, properties));
     }
 
     private Reason reasonFor(ResponseCreator response) {
