@@ -1,0 +1,23 @@
+.month-axis {
+  position: relative;
+  height: 20px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.month-axis span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* 좁은 화면에서는 한 달씩 걸러 보여준다 */
+@media (width < 600px) {
+  .month-axis {
+    font-size: 13px;
+  }
+
+  .month-axis span:nth-child(even) {
+    display: none;
+  }
+}
