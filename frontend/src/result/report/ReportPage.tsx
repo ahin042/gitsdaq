@@ -1,4 +1,5 @@
 import type { Profile, StockAnalysis } from '../../api/types.ts'
+import { indexStyle } from '../../motion/indexStyle.ts'
 import { CardPanel } from '../card/CardPanel.tsx'
 import { reportContent } from './reportContent.ts'
 import './ReportPage.css'
@@ -18,8 +19,8 @@ export function ReportPage({ profile, analysis }: { profile: Profile; analysis: 
         </h1>
         <p className="report-phrase">{phrase}</p>
         <dl className="report-rows">
-          {rows.map(({ label, value, tone }) => (
-            <div key={label}>
+          {rows.map(({ label, value, tone }, index) => (
+            <div key={label} style={indexStyle(index)}>
               <dt>{label}</dt>
               <dd data-tone={tone}>{value}</dd>
             </div>

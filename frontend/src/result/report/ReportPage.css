@@ -17,6 +17,7 @@
   color: var(--theme-muted);
   font-size: 24px;
   font-weight: 500;
+  animation: fade 350ms ease-out backwards;
 }
 
 .report-opinion {
@@ -27,6 +28,8 @@
   line-height: 1.15;
   letter-spacing: -0.06em;
   white-space: nowrap;
+  width: fit-content;
+  animation: stamp 400ms 350ms backwards;
 }
 
 .report-opinion[data-long='true'] {
@@ -44,6 +47,7 @@
   line-height: 1.4;
   letter-spacing: -0.02em;
   white-space: pre-line;
+  animation: rise 500ms ease-out 850ms backwards;
 }
 
 .report-rows {
@@ -57,6 +61,8 @@
   justify-content: space-between;
   padding: 14px 0;
   border-top: 1px solid var(--theme-rule);
+  --rise: 16px;
+  animation: rise 400ms ease-out calc(1050ms + var(--index) * 120ms) backwards;
 }
 
 .report-rows dt {
@@ -82,6 +88,7 @@
   margin-top: 16px;
   color: var(--theme-muted);
   font-size: 14px;
+  animation: fade 400ms ease-out 1400ms backwards;
 }
 
 @media (width < 900px) {
