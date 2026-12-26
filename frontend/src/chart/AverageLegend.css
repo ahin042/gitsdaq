@@ -6,6 +6,7 @@
   color: var(--color-muted);
   font-size: 15px;
   list-style: none;
+  animation: fade 350ms ease-out 200ms backwards;
 }
 
 .average-legend li {

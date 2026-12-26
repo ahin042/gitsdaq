@@ -9,6 +9,7 @@
   font-size: 48px;
   font-weight: 700;
   letter-spacing: -0.04em;
+  animation: rise 500ms ease-out backwards;
 }
 
 .chart-prices {
@@ -38,6 +39,7 @@
   font-weight: 600;
   line-height: 22px;
   white-space: nowrap;
+  animation: fade 350ms ease-out 2100ms backwards;
 }
 
 .chart-label-highest {
