@@ -1,0 +1,64 @@
+.price {
+  flex: 1;
+  padding: 49px var(--page-padding) 0;
+}
+
+.price h1 {
+  font-size: inherit;
+}
+
+.price-owner {
+  display: block;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.price-current {
+  display: block;
+  margin: -11px 0 0 -0.042em;
+  font-size: min(190px, calc((100vw - 2 * var(--page-padding)) / var(--text-width)));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.price-change {
+  margin-top: 13px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+/* 글자 바로 아래부터 화면 끝까지 채우고 탭 뒤에 깔린다 */
+.price-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: calc(100% - 400px);
+  overflow: visible;
+}
+
+@media (width < 900px) {
+  .price {
+    padding-top: 40px;
+  }
+
+  .price-owner {
+    font-size: 20px;
+  }
+
+  .price-current {
+    margin-top: 0;
+  }
+
+  .price-change {
+    margin-top: 8px;
+    font-size: 18px;
+  }
+
+  .price-line {
+    height: calc(100% - 270px);
+  }
+}
