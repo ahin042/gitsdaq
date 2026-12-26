@@ -1,0 +1,56 @@
+:root {
+  --font-sans: 'IBM Plex Sans KR', system-ui, sans-serif;
+
+  --color-paper: #fff;
+  --color-ink: #111;
+  --color-muted: #595959;
+  /* 상승은 빨강, 하락은 파랑 */
+  --color-up: #d92b2b;
+  --color-down: #1f5fd0;
+  --color-new: #ffd43b;
+
+  --page-padding: 64px;
+}
+
+/* 화면 배경에 따라 글자와 버튼 색을 함께 바꾼다 */
+[data-theme] {
+  background: var(--theme-bg);
+  color: var(--theme-fg);
+}
+
+[data-theme='paper'] {
+  --theme-bg: var(--color-paper);
+  --theme-fg: var(--color-ink);
+  --theme-muted: var(--color-muted);
+  --theme-button-bg: var(--color-ink);
+  --theme-button-fg: var(--color-paper);
+}
+
+[data-theme='up'],
+[data-theme='down'],
+[data-theme='halt'] {
+  --theme-fg: var(--color-paper);
+  --theme-muted: var(--color-paper);
+  --theme-button-bg: var(--color-paper);
+  --theme-button-fg: var(--color-ink);
+}
+
+[data-theme='up'] {
+  --theme-bg: var(--color-up);
+}
+
+[data-theme='down'] {
+  --theme-bg: var(--color-down);
+}
+
+[data-theme='halt'] {
+  --theme-bg: var(--color-ink);
+}
+
+[data-theme='new'] {
+  --theme-bg: var(--color-new);
+  --theme-fg: var(--color-ink);
+  --theme-muted: var(--color-ink);
+  --theme-button-bg: var(--color-ink);
+  --theme-button-fg: var(--color-paper);
+}
