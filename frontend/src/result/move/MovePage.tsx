@@ -2,6 +2,7 @@ import type { MoveSection, MoveType } from '../../api/types.ts'
 import { SectionCandles } from '../../chart/SectionCandles.tsx'
 import { fitStyle } from '../../text/fit.ts'
 import { monthDay, signedPercent, won } from '../../text/format.ts'
+import { RisingText } from '../../text/RisingText.tsx'
 import './MovePage.css'
 
 const TITLES: Record<MoveType, string> = {
@@ -19,7 +20,9 @@ export function MovePage({ section }: { section: MoveSection }) {
       <div>
         <h1>{section.startPrice === section.endPrice ? NO_MOVE_TITLE : TITLES[section.type]}</h1>
         <p className="move-rate">
-          <strong style={fitStyle(rate)}>{rate}</strong>
+          <strong style={fitStyle(rate)}>
+            <RisingText text={rate} durationMs={600} />
+          </strong>
         </p>
         <p className="move-period">
           {monthDay(section.from)} {won(section.startPrice)}에서

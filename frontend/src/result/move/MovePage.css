@@ -13,6 +13,7 @@
   line-height: 1.25;
   letter-spacing: -0.04em;
   white-space: pre-line;
+  animation: rise 500ms ease-out backwards;
 }
 
 .move-rate {
@@ -34,12 +35,17 @@
   font-size: 22px;
   font-weight: 500;
   line-height: 1.5;
+  animation: rise 500ms ease-out 1900ms backwards;
 }
 
 .move-candles {
   width: 100%;
   margin-top: 30px;
   overflow: visible;
+  --bar-start: 400ms;
+  --bar-step: 220ms;
+  --bar-duration: 350ms;
+  --wick-gap: 210ms;
 }
 
 @media (width < 900px) {

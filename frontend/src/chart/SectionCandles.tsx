@@ -1,5 +1,8 @@
+import type { CSSProperties } from 'react'
 import type { MoveSection } from '../api/types.ts'
+import { indexStyle } from '../motion/indexStyle.ts'
 import { bodyWidth, candleScale, isRising } from './scale.ts'
+import './chartMotion.css'
 
 interface SectionCandlesProps {
   className?: string
@@ -18,16 +21,23 @@ export function SectionCandles({ className, section }: SectionCandlesProps) {
   const width = slot * bodyWidth(candles.length, WIDTH, 48 / 112, 48)
 
   return (
-    <svg className={className} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+    <svg
+      className={className}
+      style={{ '--count': candles.length } as CSSProperties}
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      aria-hidden="true"
+    >
       {candles.map((candle, index) => {
         const center = slot * (index + 0.5)
         const top = scaleY(Math.max(candle.open, candle.close))
         const bottom = scaleY(Math.min(candle.open, candle.close))
-        const filled = isRising(candle) === changeRate >= 0
+        const rising = isRising(candle)
+        const filled = rising === changeRate >= 0
         return (
-          <g key={candle.from} stroke="currentcolor" strokeWidth={LINE_WIDTH}>
-            <line x1={center} x2={center} y1={scaleY(candle.high)} y2={scaleY(candle.low)} />
+          <g key={candle.from} style={indexStyle(index)} stroke="currentcolor" strokeWidth={LINE_WIDTH}>
+            <line className="wick" x1={center} x2={center} y1={scaleY(candle.high)} y2={scaleY(candle.low)} />
             <rect
+              className={rising ? 'bar' : 'bar bar-falling'}
               x={center - width / 2}
               y={top}
               width={width}
