@@ -51,6 +51,7 @@ class CardApiTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(SVG))
                 .andExpect(header().string("Cache-Control", "max-age=1800, public"))
+                .andExpect(header().string("Vercel-CDN-Cache-Control", "max-age=1800, stale-while-revalidate=604800"))
                 .andExpect(content().string(containsString("아인")))
                 .andExpect(content().string(containsString("fill=\"#ffffff\"")));
     }
@@ -84,6 +85,7 @@ class CardApiTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(SVG))
                 .andExpect(header().string("Cache-Control", "no-cache"))
+                .andExpect(header().doesNotExist("Vercel-CDN-Cache-Control"))
                 .andExpect(content().string(containsString("확인해 주세요")));
     }
 

@@ -7,6 +7,7 @@ import com.gitsdaq.contribution.ContributionHistoryCache;
 import com.gitsdaq.contribution.GitHubProfile;
 import com.gitsdaq.github.GitHubApiException;
 import com.gitsdaq.github.GitHubLogin;
+import com.gitsdaq.web.CdnCache;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Optional;
@@ -27,6 +28,8 @@ public class CardController {
 
     private static final MediaType SVG = new MediaType("image", "svg+xml", StandardCharsets.UTF_8);
     private static final CacheControl KEEP = CacheControl.maxAge(Duration.ofMinutes(30)).cachePublic();
+    // README를 보는 사람이 서버가 켜지기를 기다리지 않게 한다
+    private static final String CDN_KEEP = CdnCache.keep(Duration.ofMinutes(30), Duration.ofDays(7));
     // 안내 카드가 오래 남지 않도록 볼 때마다 다시 확인하게 한다
     private static final CacheControl RECHECK = CacheControl.noCache();
 
@@ -51,8 +54,8 @@ public class CardController {
                 return respond(RECHECK, MessageCard.draw(
                         "아직 상장 전입니다", "첫 커밋을 올리면 그날 10,000원으로 상장합니다.", theme));
             }
-            return respond(KEEP, StockCard.draw(
-                    profile, analysis.get(), avatars.dataUri(profile.avatarUrl()), theme));
+            String card = StockCard.draw(profile, analysis.get(), avatars.dataUri(profile.avatarUrl()), theme);
+            return svg(KEEP).header(CdnCache.HEADER, CDN_KEEP).body(card);
         } catch (GitHubApiException e) {
             log.warn("카드를 만들지 못했습니다. {}: {}", e.reason(), e.getMessage());
             return respond(RECHECK, errorCard(e, theme));
@@ -75,13 +78,16 @@ public class CardController {
         };
     }
 
-    // 주소로 직접 열어도 카드 안에서 다른 자원을 불러오거나 실행하지 못하게 한다
     private static ResponseEntity<String> respond(CacheControl cacheControl, String svg) {
+        return svg(cacheControl).body(svg);
+    }
+
+    // 주소로 직접 열어도 카드 안에서 다른 자원을 불러오거나 실행하지 못하게 한다
+    private static ResponseEntity.BodyBuilder svg(CacheControl cacheControl) {
         return ResponseEntity.ok()
                 .contentType(SVG)
                 .cacheControl(cacheControl)
                 .header("Content-Security-Policy", "default-src 'none'; img-src data:")
-                .header("X-Content-Type-Options", "nosniff")
-                .body(svg);
+                .header("X-Content-Type-Options", "nosniff");
     }
 }
