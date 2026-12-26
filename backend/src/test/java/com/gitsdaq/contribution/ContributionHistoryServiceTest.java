@@ -4,8 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import com.gitsdaq.github.EarlierContributionClient;
 import com.gitsdaq.github.GitHubContributionClient;
 import com.gitsdaq.github.GitHubLogin;
 import java.time.Clock;
@@ -21,6 +23,7 @@ class ContributionHistoryServiceTest {
     private static final GitHubProfile PROFILE = new GitHubProfile("octocat", "Octo", "https://avatars.test/1");
 
     private final GitHubContributionClient client = mock();
+    private final EarlierContributionClient earlierClient = mock();
 
     @Test
     void 최근_1년과_이전_120일을_나눠_조회한다() {
@@ -38,7 +41,8 @@ class ContributionHistoryServiceTest {
         ContributionHistory history = serviceAt("2026-12-26T03:00:00Z").load(LOGIN);
 
         assertThat(history).isEqualTo(new ContributionHistory(
-                PROFILE, from, today, recentTotals, List.of(recentDay), List.of(previousDay)));
+                PROFILE, from, today, recentTotals, List.of(recentDay), List.of(previousDay), false));
+        verifyNoInteractions(earlierClient);
     }
 
     @Test
@@ -51,8 +55,18 @@ class ContributionHistoryServiceTest {
         assertThat(history.to()).isEqualTo(LocalDate.of(2026, 12, 27));
     }
 
+    @Test
+    void 이전_기간이_기여_없이_시작하면_더_앞선_기여가_있는지_확인한다() {
+        LocalDate previousFrom = LocalDate.of(2025, 8, 29);
+        when(client.fetch(eq(LOGIN), any(), any())).thenReturn(new ContributionPeriod(
+                PROFILE, new ContributionTotals(0, 0, 0, 0, 0), List.of(new DailyContribution(previousFrom, 0))));
+        when(earlierClient.existsBefore(LOGIN, previousFrom)).thenReturn(true);
+
+        assertThat(serviceAt("2026-12-26T03:00:00Z").load(LOGIN).hasEarlier()).isTrue();
+    }
+
     private ContributionHistoryService serviceAt(String instant) {
         ZoneId zone = new ClockConfig().clock().getZone();
-        return new ContributionHistoryService(client, Clock.fixed(Instant.parse(instant), zone));
+        return new ContributionHistoryService(client, earlierClient, Clock.fixed(Instant.parse(instant), zone));
     }
 }
