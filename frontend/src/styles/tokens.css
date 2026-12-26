@@ -8,6 +8,13 @@
   --color-up: #d92b2b;
   --color-down: #1f5fd0;
   --color-new: #ffd43b;
+  --color-rule: #ccc;
+  --color-grid: #ebebeb;
+
+  --color-average-5: #2e8b3a;
+  --color-average-20: #c2255c;
+  --color-average-60: #8e3fd1;
+  --color-average-120: #d98a00;
 
   --page-padding: 64px;
 }
@@ -22,6 +29,8 @@
   --theme-bg: var(--color-paper);
   --theme-fg: var(--color-ink);
   --theme-muted: var(--color-muted);
+  --theme-rule: var(--color-rule);
+  --theme-area: #ebebeb;
   --theme-button-bg: var(--color-ink);
   --theme-button-fg: var(--color-paper);
 }
@@ -31,26 +40,38 @@
 [data-theme='halt'] {
   --theme-fg: var(--color-paper);
   --theme-muted: var(--color-paper);
+  --theme-rule: rgb(255 255 255 / 40%);
   --theme-button-bg: var(--color-paper);
   --theme-button-fg: var(--color-ink);
 }
 
 [data-theme='up'] {
   --theme-bg: var(--color-up);
+  --theme-area: #b81f1f;
 }
 
 [data-theme='down'] {
   --theme-bg: var(--color-down);
+  --theme-area: #174aa6;
 }
 
 [data-theme='halt'] {
   --theme-bg: var(--color-ink);
+  --theme-area: #2e2e2e;
 }
 
 [data-theme='new'] {
   --theme-bg: var(--color-new);
   --theme-fg: var(--color-ink);
   --theme-muted: var(--color-ink);
+  --theme-rule: rgb(17 17 17 / 40%);
+  --theme-area: #f2b705;
   --theme-button-bg: var(--color-ink);
   --theme-button-fg: var(--color-paper);
+}
+
+@media (width < 900px) {
+  :root {
+    --page-padding: 24px;
+  }
 }
