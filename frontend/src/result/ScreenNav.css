@@ -1,0 +1,37 @@
+.screen-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  padding: 0 var(--page-padding) 28px;
+  font-size: 16px;
+}
+
+.screen-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.screen-tabs a {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--theme-muted);
+  text-decoration: none;
+}
+
+.screen-tabs a[aria-current] {
+  border-color: currentcolor;
+  color: var(--theme-fg);
+  font-weight: 700;
+}
+
+.screen-next {
+  padding: 14px 28px;
+  background: var(--theme-button-bg);
+  color: var(--theme-button-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
