@@ -5,16 +5,17 @@ import { StatusPage } from './StatusPage.tsx'
 interface ErrorPageProps {
   login: string
   code: StockErrorCode
+  retrying: boolean
   onRetry: () => void
 }
 
-export function ErrorPage({ login, code, onRetry }: ErrorPageProps) {
+export function ErrorPage({ login, code, retrying, onRetry }: ErrorPageProps) {
   const { title, description, canRetry } = messageOf(login, code)
   return (
     <StatusPage title={title} description={description}>
       {canRetry && (
-        <button type="button" onClick={onRetry}>
-          다시 시도
+        <button type="button" onClick={onRetry} disabled={retrying}>
+          {retrying ? '다시 시도 중' : '다시 시도'}
         </button>
       )}
       <a href={HOME_PATH}>다른 아이디 입력하기</a>

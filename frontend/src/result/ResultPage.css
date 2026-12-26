@@ -1,15 +1,8 @@
 .result {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-}
-
-.result-main {
-  flex: 1;
-  padding: 48px var(--page-padding);
-}
-
-.result-main h1 {
-  font-size: 28px;
-  font-weight: 500;
+  /* 주가선이 배경색과 글자 사이에 오게 한다 */
+  isolation: isolate;
 }

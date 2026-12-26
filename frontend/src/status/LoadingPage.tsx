@@ -1,9 +1,12 @@
-import { StatusPage } from './StatusPage.tsx'
+import { Logo } from '../layout/Logo.tsx'
+import './LoadingPage.css'
 
+// 결과 주소로 바로 들어왔을 때만 보인다. 금방 끝나면 안내 없이 지나간다
 export function LoadingPage({ login }: { login: string }) {
   return (
-    <div aria-live="polite" aria-busy="true">
-      <StatusPage title="상장을 준비하고 있습니다" description={`@${login}의 1년 활동을 불러오는 중입니다.`} />
+    <div data-theme="paper" aria-busy="true">
+      <Logo />
+      <p className="loading-text">@{login}의 1년 기록을 확인하고 있습니다.</p>
     </div>
   )
 }

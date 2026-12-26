@@ -1,0 +1,13 @@
+.loading-text {
+  padding: 60px var(--page-padding);
+  color: var(--theme-muted);
+  font-size: 20px;
+  opacity: 0;
+  animation: loading-text 0.2s 3s forwards;
+}
+
+@keyframes loading-text {
+  to {
+    opacity: 1;
+  }
+}

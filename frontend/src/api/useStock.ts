@@ -1,39 +1,28 @@
 import { useEffect, useState } from 'react'
-import { fetchStock, StockApiError, type StockErrorCode } from './client.ts'
-import type { Stock } from './types.ts'
+import { loadStock, peekStock, type StockResult } from './stockStore.ts'
 
-type StockState =
-  | { status: 'loading' }
-  | { status: 'error'; code: StockErrorCode }
-  | { status: 'success'; stock: Stock }
-
+// 첫 화면에서 미리 받아 둔 결과가 있으면 바로 쓴다. 아직 없으면 result가 null이다
 // 다른 아이디로 바뀔 때는 쓰는 컴포넌트에 key를 주어 처음 상태부터 시작한다
 export function useStock(login: string) {
-  const [state, setState] = useState<StockState>({ status: 'loading' })
-  const [attempt, setAttempt] = useState(0)
+  const [result, setResult] = useState<StockResult | null>(() => peekStock(login))
+  const [retrying, setRetrying] = useState(false)
+  const waiting = result === null || retrying
 
   useEffect(() => {
-    const controller = new AbortController()
-    fetchStock(login, controller.signal)
-      .then((stock): StockState => ({ status: 'success', stock }))
-      .catch(
-        (error: unknown): StockState => ({
-          status: 'error',
-          code: error instanceof StockApiError ? error.code : 'UNAVAILABLE',
-        }),
-      )
-      .then((next) => {
-        if (!controller.signal.aborted) {
-          setState(next)
-        }
-      })
-    return () => controller.abort()
-  }, [login, attempt])
+    if (!waiting) {
+      return
+    }
+    let active = true
+    void loadStock(login).then((next) => {
+      if (active) {
+        setResult(next)
+        setRetrying(false)
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [login, waiting])
 
-  function retry() {
-    setState({ status: 'loading' })
-    setAttempt((count) => count + 1)
-  }
-
-  return { state, retry }
+  return { result, retrying, retry: () => setRetrying(true) }
 }
