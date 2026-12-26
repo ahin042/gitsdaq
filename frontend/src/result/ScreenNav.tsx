@@ -1,5 +1,6 @@
 import type { MoveType } from '../api/types.ts'
 import { SCREENS, stockPath, type Screen } from '../routing/route.ts'
+import { markNext } from '../routing/transition.ts'
 import { screenLabel } from './labels.ts'
 import './ScreenNav.css'
 
@@ -22,7 +23,11 @@ export function ScreenNav({ login, screen, moveType }: ScreenNavProps) {
         ))}
       </nav>
       {next && (
-        <a className="screen-next" href={stockPath(login, next)}>
+        <a
+          className="screen-next"
+          href={stockPath(login, next)}
+          onClick={() => markNext(stockPath(login, next))}
+        >
           {screenLabel(next, moveType)} 보기
         </a>
       )}
