@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { WeeklyCandle } from '../api/types.ts'
+import { indexStyle } from '../motion/indexStyle.ts'
 import { BODY_RATIO, bodyWidth, isRising, MAX_BODY_WIDTH, type ScaleY } from './scale.ts'
+import './chartMotion.css'
 
 interface CandleChartProps {
   className?: string
@@ -22,6 +24,7 @@ export function CandleChart({ className, candles, scaleY, height, label, childre
   return (
     <svg
       className={className}
+      style={{ '--count': candles.length } as CSSProperties}
       viewBox={`0 0 ${candles.length} ${height}`}
       preserveAspectRatio="none"
       role="img"
@@ -32,6 +35,7 @@ export function CandleChart({ className, candles, scaleY, height, label, childre
         return (
           <line
             key={y}
+            className="grid-line"
             x2={candles.length}
             y1={y}
             y2={y}
@@ -42,12 +46,14 @@ export function CandleChart({ className, candles, scaleY, height, label, childre
       })}
       {children}
       {candles.map((candle, index) => {
-        const color = isRising(candle) ? 'var(--color-up)' : 'var(--color-down)'
+        const rising = isRising(candle)
+        const color = rising ? 'var(--color-up)' : 'var(--color-down)'
         const top = scaleY(Math.max(candle.open, candle.close))
         const bottom = scaleY(Math.min(candle.open, candle.close))
         return (
-          <g key={candle.from} fill={color} stroke={color}>
+          <g key={candle.from} style={indexStyle(index)} fill={color} stroke={color}>
             <line
+              className="wick"
               x1={index + 0.5}
               x2={index + 0.5}
               y1={scaleY(candle.high)}
@@ -56,6 +62,7 @@ export function CandleChart({ className, candles, scaleY, height, label, childre
               vectorEffect="non-scaling-stroke"
             />
             <rect
+              className={rising ? 'bar' : 'bar bar-falling'}
               x={index + 0.5 - width / 2}
               y={top}
               width={width}
