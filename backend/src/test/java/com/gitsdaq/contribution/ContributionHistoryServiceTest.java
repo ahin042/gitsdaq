@@ -1,6 +1,7 @@
 package com.gitsdaq.contribution;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -8,6 +9,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.gitsdaq.github.EarlierContributionClient;
+import com.gitsdaq.github.GitHubApiException;
+import com.gitsdaq.github.GitHubApiException.Reason;
 import com.gitsdaq.github.GitHubContributionClient;
 import com.gitsdaq.github.GitHubLogin;
 import java.time.Clock;
@@ -63,6 +66,19 @@ class ContributionHistoryServiceTest {
         when(earlierClient.existsBefore(LOGIN, previousFrom)).thenReturn(true);
 
         assertThat(serviceAt("2026-12-26T03:00:00Z").load(LOGIN).hasEarlier()).isTrue();
+    }
+
+    @Test
+    void 이전_기간_조회가_실패하면_오류_종류를_그대로_전달한다() {
+        LocalDate from = LocalDate.of(2025, 12, 27);
+        when(client.fetch(eq(LOGIN), any(), any()))
+                .thenReturn(new ContributionPeriod(PROFILE, new ContributionTotals(0, 0, 0, 0, 0, 0), List.of()));
+        when(client.fetch(LOGIN, from.minusDays(120), from.minusDays(1)))
+                .thenThrow(new GitHubApiException(Reason.RATE_LIMITED, "한도 초과"));
+
+        assertThatExceptionOfType(GitHubApiException.class)
+                .isThrownBy(() -> serviceAt("2026-12-26T03:00:00Z").load(LOGIN))
+                .satisfies(exception -> assertThat(exception.reason()).isEqualTo(Reason.RATE_LIMITED));
     }
 
     private ContributionHistoryService serviceAt(String instant) {
