@@ -1,0 +1,90 @@
+.chart {
+  flex: 1;
+  padding: 21px var(--page-padding) 32px;
+}
+
+.chart h1 {
+  margin-bottom: 14px;
+  margin-left: -2px;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.chart-prices {
+  position: relative;
+  margin-top: 28px;
+}
+
+.chart-candles,
+.chart-volume {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.chart-candles {
+  height: 320px;
+}
+
+.chart-volume {
+  height: 66px;
+  margin: 3px 0 12px;
+}
+
+.chart-label {
+  position: absolute;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.chart-label-highest {
+  color: var(--color-up);
+}
+
+.chart-label-lowest {
+  color: var(--color-down);
+}
+
+.chart-volume-title {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+/* 캔들 사이가 좁아지면 글자를 차트 위로 빼서 겹치지 않게 한다 */
+@media (width < 1100px) {
+  .chart-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin-top: 12px;
+  }
+
+  .chart-label {
+    position: static;
+  }
+
+  .chart-candles {
+    order: 1;
+    margin-top: 16px;
+  }
+}
+
+@media (width < 900px) {
+  .chart {
+    padding-top: 32px;
+  }
+
+  .chart h1 {
+    margin-left: 0;
+    font-size: 30px;
+    line-height: 1.25;
+  }
+
+  .chart-label {
+    font-size: 14px;
+  }
+}
