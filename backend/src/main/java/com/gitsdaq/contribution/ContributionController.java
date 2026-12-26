@@ -8,14 +8,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ContributionController {
 
-    private final ContributionHistoryService service;
+    private final ContributionHistoryCache histories;
 
-    public ContributionController(ContributionHistoryService service) {
-        this.service = service;
+    public ContributionController(ContributionHistoryCache histories) {
+        this.histories = histories;
     }
 
     @GetMapping("/api/users/{login}/contributions")
     public ContributionHistory contributions(@PathVariable String login) {
-        return service.load(new GitHubLogin(login));
+        return histories.get(new GitHubLogin(login));
     }
 }
