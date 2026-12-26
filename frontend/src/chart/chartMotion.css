@@ -1,0 +1,28 @@
+/* 캔들이 많아도 --bar-spread 안에 모두 나타나게 간격을 줄인다 */
+.bar,
+.wick {
+  --bar-delay: calc(
+    var(--bar-start, 300ms) + var(--index) * min(var(--bar-step, 33ms), var(--bar-spread, 1270ms) / var(--count))
+  );
+}
+
+.bar {
+  animation: grow var(--bar-duration, 250ms) ease-out var(--bar-delay) backwards;
+}
+
+/* 기본은 아래에서 위로 자란다. 시가에서 종가 쪽으로 자라므로 내린 캔들은 위에서 시작한다 */
+.bar-falling {
+  --grow-from: inset(0 0 100%);
+}
+
+.wick {
+  animation: fade-paint 150ms ease-out calc(var(--bar-delay) + var(--wick-gap, 150ms)) backwards;
+}
+
+.grid-line {
+  animation: fade-paint 400ms ease-out backwards;
+}
+
+.average-line {
+  animation: draw 1300ms ease-in-out calc(600ms + var(--index) * 120ms) backwards;
+}

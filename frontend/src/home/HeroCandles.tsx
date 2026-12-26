@@ -1,3 +1,7 @@
+import type { CSSProperties } from 'react'
+import '../chart/chartMotion.css'
+import { indexStyle } from '../motion/indexStyle.ts'
+
 // 첫 화면 배경 장식으로, 실제 데이터가 아니라 디자인에 그려진 모양이다
 const CANDLES = [
   { high: 532, low: 601, top: 532, bottom: 601, rising: false },
@@ -28,14 +32,20 @@ const STEP = WIDTH / CANDLES.length
 
 export function HeroCandles({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+    <svg
+      className={className}
+      style={{ '--count': CANDLES.length } as CSSProperties}
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      aria-hidden="true"
+    >
       {CANDLES.map((candle, index) => {
         const x = STEP * (index + 0.5)
         const color = candle.rising ? 'var(--color-up)' : 'var(--color-down)'
         return (
-          <g key={x}>
-            <line x1={x} x2={x} y1={candle.high} y2={candle.low} stroke={color} strokeWidth={2} />
+          <g key={x} style={indexStyle(index)}>
+            <line className="wick" x1={x} x2={x} y1={candle.high} y2={candle.low} stroke={color} strokeWidth={2} />
             <rect
+              className={candle.rising ? 'bar' : 'bar bar-falling'}
               x={x - BODY_WIDTH / 2}
               y={candle.top}
               width={BODY_WIDTH}
