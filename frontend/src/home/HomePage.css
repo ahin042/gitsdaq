@@ -13,6 +13,9 @@
   right: 0;
   width: min(calc(100vw - 580px), 900px);
   max-height: calc(100% - 190px);
+  --bar-step: 70ms;
+  --bar-duration: 300ms;
+  --wick-gap: 180ms;
 }
 
 .home-main {
@@ -27,12 +30,15 @@
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.05em;
+  --rise: 40px;
+  animation: rise 600ms ease-out backwards;
 }
 
 .home-description {
   margin-top: 31px;
   color: var(--theme-muted);
   font-size: 20px;
+  animation: rise 500ms ease-out 250ms backwards;
 }
 
 .home-form {
@@ -42,6 +48,7 @@
   margin-top: 27px;
   border: 2px solid var(--color-ink);
   font-size: 20px;
+  animation: rise 500ms ease-out 400ms backwards;
 }
 
 .home-form:focus-within {
@@ -131,6 +138,7 @@
   font-size: 16px;
   font-weight: 500;
   text-underline-offset: 3px;
+  animation: fade 350ms ease-out 650ms backwards;
 }
 
 .home-footer {
