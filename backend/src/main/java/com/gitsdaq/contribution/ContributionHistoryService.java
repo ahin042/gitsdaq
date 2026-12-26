@@ -3,32 +3,41 @@ package com.gitsdaq.contribution;
 import com.gitsdaq.github.EarlierContributionClient;
 import com.gitsdaq.github.GitHubContributionClient;
 import com.gitsdaq.github.GitHubLogin;
+import com.gitsdaq.github.ProfileCalendarClient;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ContributionHistoryService {
 
     static final int AVERAGE_DAYS = 120;
+    private static final int PROFILE_CALENDAR_SECONDS = 5;
 
     private record Earlier(List<DailyContribution> days, boolean hasEarlier) {
     }
 
     private final GitHubContributionClient client;
     private final EarlierContributionClient earlierClient;
+    private final ProfileCalendarClient profileCalendarClient;
     private final Clock clock;
     private final Executor executor = Executors.newVirtualThreadPerTaskExecutor();
 
     public ContributionHistoryService(
-            GitHubContributionClient client, EarlierContributionClient earlierClient, Clock clock) {
+            GitHubContributionClient client,
+            EarlierContributionClient earlierClient,
+            ProfileCalendarClient profileCalendarClient,
+            Clock clock) {
         this.client = client;
         this.earlierClient = earlierClient;
+        this.profileCalendarClient = profileCalendarClient;
         this.clock = clock;
     }
 
@@ -37,7 +46,11 @@ public class ContributionHistoryService {
         LocalDate to = LocalDate.now(clock);
         LocalDate from = ContributionCalendar.firstDay(to);
         CompletableFuture<Earlier> earlierTask = CompletableFuture.supplyAsync(() -> loadEarlier(login, from), executor);
-        ContributionPeriod recent = loadCalendar(login, from, to);
+        // 프로필과 같은 숫자를 보여주되, 달력이 늦어지면 기다리지 않고 API 값을 쓴다
+        CompletableFuture<Map<LocalDate, Integer>> profileCounts = CompletableFuture
+                .supplyAsync(() -> profileCalendarClient.counts(login), executor)
+                .completeOnTimeout(Map.of(), PROFILE_CALENDAR_SECONDS, TimeUnit.SECONDS);
+        ContributionPeriod recent = loadCalendar(login, from, to).withCounts(join(profileCounts));
         Earlier earlier = join(earlierTask);
         return new ContributionHistory(
                 recent.profile(), from, to, recent.totals(), recent.days(), earlier.days(), earlier.hasEarlier());

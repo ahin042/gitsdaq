@@ -15,11 +15,13 @@ import com.gitsdaq.github.GitHubApiException;
 import com.gitsdaq.github.GitHubApiException.Reason;
 import com.gitsdaq.github.GitHubContributionClient;
 import com.gitsdaq.github.GitHubLogin;
+import com.gitsdaq.github.ProfileCalendarClient;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class ContributionHistoryServiceTest {
@@ -29,6 +31,7 @@ class ContributionHistoryServiceTest {
 
     private final GitHubContributionClient client = mock();
     private final EarlierContributionClient earlierClient = mock();
+    private final ProfileCalendarClient profileCalendarClient = mock();
 
     @Test
     void 달력_기간과_이전_120일을_나눠_조회한다() {
@@ -54,6 +57,23 @@ class ContributionHistoryServiceTest {
                 PROFILE, from, today, new ContributionTotals(6, 5, 4, 3, 2, 8),
                 List.of(firstDay, recentDay), List.of(previousDay), false));
         verifyNoInteractions(earlierClient);
+    }
+
+    @Test
+    void 프로필_달력에_있는_날은_그_숫자를_쓴다() {
+        LocalDate today = LocalDate.of(2026, 12, 27);
+        var totals = new ContributionTotals(5, 0, 0, 0, 0, 0);
+        when(client.fetch(eq(LOGIN), any(), any()))
+                .thenReturn(new ContributionPeriod(PROFILE, totals, List.of(
+                        new DailyContribution(today.minusDays(1), 3), new DailyContribution(today, 2))));
+        when(profileCalendarClient.counts(LOGIN)).thenReturn(Map.of(
+                today.minusDays(400), 9, today.minusDays(1), 4));
+
+        ContributionHistory history = serviceAt("2026-12-27T03:00:00Z").load(LOGIN);
+
+        assertThat(history.days()).containsExactly(
+                new DailyContribution(today.minusDays(1), 4), new DailyContribution(today, 2));
+        assertThat(history.totals()).isEqualTo(totals);
     }
 
     @Test
@@ -105,6 +125,6 @@ class ContributionHistoryServiceTest {
 
     private ContributionHistoryService serviceAt(String instant) {
         ZoneId zone = new ClockConfig().clock().getZone();
-        return new ContributionHistoryService(client, earlierClient, Clock.fixed(Instant.parse(instant), zone));
+        return new ContributionHistoryService(client, earlierClient, profileCalendarClient, Clock.fixed(Instant.parse(instant), zone));
     }
 }
