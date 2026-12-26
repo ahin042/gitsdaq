@@ -3,6 +3,7 @@ package com.gitsdaq.analysis;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -38,6 +39,7 @@ class StockApiTest {
 
         mvc.perform(get("/api/stocks/octocat"))
                 .andExpect(status().isOk())
+                .andExpect(header().string("Vercel-CDN-Cache-Control", "max-age=600"))
                 .andExpect(jsonPath("$.profile.login").value("octocat"))
                 .andExpect(jsonPath("$.listed").value(true))
                 .andExpect(jsonPath("$.analysis.listedOn").value("2026-12-26"))
@@ -66,6 +68,7 @@ class StockApiTest {
 
         mvc.perform(get("/api/stocks/octocat"))
                 .andExpect(status().isNotFound())
+                .andExpect(header().doesNotExist("Vercel-CDN-Cache-Control"))
                 .andExpect(jsonPath("$.code").value("USER_NOT_FOUND"));
     }
 
