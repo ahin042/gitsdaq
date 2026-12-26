@@ -25,7 +25,7 @@ export function HomePage() {
       <Logo />
       <main className="home-main">
         <h1 className="home-title">
-          내 커밋이
+          내 깃허브가
           <br />
           주식이라면
         </h1>
