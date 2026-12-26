@@ -82,7 +82,7 @@ class GitHubContributionClientTest {
                 .andExpect(jsonPath("$.variables.login").value("octocat"))
                 .andExpect(jsonPath("$.variables.from").value("2026-12-24T00:00:00Z"))
                 .andExpect(jsonPath("$.variables.to").value("2026-12-26T23:59:59Z"))
-                .andRespond(withStatus(HttpStatus.BAD_GATEWAY));
+                .andRespond(withStatus(HttpStatus.UNAUTHORIZED));
 
         failure();
 
@@ -124,10 +124,32 @@ class GitHubContributionClientTest {
     }
 
     @Test
-    void 서버_오류와_연결_실패는_조회_불가로_본다() {
-        assertThat(reasonFor(withStatus(HttpStatus.BAD_GATEWAY))).isEqualTo(Reason.UNAVAILABLE);
-        server.reset();
-        assertThat(reasonFor(withException(new IOException("timeout")))).isEqualTo(Reason.UNAVAILABLE);
+    void 서버_오류와_연결_실패는_한_번_더_시도하고_조회_불가로_본다() {
+        server.expect(requestTo(URL)).andRespond(withStatus(HttpStatus.BAD_GATEWAY));
+        server.expect(requestTo(URL)).andRespond(withException(new IOException("timeout")));
+
+        assertThat(failure().reason()).isEqualTo(Reason.UNAVAILABLE);
+
+        server.verify();
+    }
+
+    @Test
+    void 다시_시도해서_성공하면_그_결과를_쓴다() {
+        server.expect(requestTo(URL)).andRespond(withException(new IOException("timeout")));
+        server.expect(requestTo(URL)).andRespond(withSuccess("""
+                {"data": {"user": {
+                  "login": "octocat", "name": null, "avatarUrl": "https://avatars.test/1",
+                  "contributionsCollection": {
+                    "totalCommitContributions": 5,
+                    "totalPullRequestContributions": 0,
+                    "totalPullRequestReviewContributions": 0,
+                    "totalIssueContributions": 0,
+                    "totalRepositoryContributions": 0,
+                    "restrictedContributionsCount": 0,
+                    "contributionCalendar": {"weeks": []}}}}}
+                """, MediaType.APPLICATION_JSON));
+
+        assertThat(client.fetch(LOGIN, FROM, TO).totals().commits()).isEqualTo(5);
     }
 
     @Test

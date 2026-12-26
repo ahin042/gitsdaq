@@ -4,6 +4,8 @@ import com.gitsdaq.github.GitHubApiException.Reason;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.ResolvableType;
 import org.springframework.http.HttpHeaders;
@@ -16,6 +18,8 @@ import org.springframework.web.client.RestClientException;
 
 @Component
 public class GitHubGraphQlClient {
+
+    private static final Logger log = LoggerFactory.getLogger(GitHubGraphQlClient.class);
 
     record Response<T>(T data, List<Error> errors) {
     }
@@ -35,7 +39,16 @@ public class GitHubGraphQlClient {
         if (!properties.hasToken()) {
             throw new GitHubApiException(Reason.NOT_AUTHORIZED, "GITHUB_TOKEN이 설정되지 않았습니다.");
         }
-        return requireData(request(query, variables, dataType));
+        try {
+            return requireData(request(query, variables, dataType));
+        } catch (GitHubApiException e) {
+            if (e.reason() != Reason.UNAVAILABLE) {
+                throw e;
+            }
+            // 응답이 늦거나 끊긴 조회는 다시 하면 되는 때가 많아 한 번만 더 시도한다
+            log.warn("GitHub 조회를 다시 시도합니다: {}", e.getMessage());
+            return requireData(request(query, variables, dataType));
+        }
     }
 
     private <T> Response<T> request(String query, Map<String, Object> variables, Class<T> dataType) {
