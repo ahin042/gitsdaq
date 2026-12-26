@@ -2,7 +2,7 @@
 
 GitHub 아이디를 입력하면 최근 1년 활동을 분석해 주식처럼 보여주는 웹사이트입니다.
 
-> 현재 개발 중입니다. 아래 내용은 만들고 있는 기능을 포함합니다.
+**[gitsdaq.vercel.app](https://gitsdaq.vercel.app)에서 내 주가 보기**
 
 > 주가와 투자의견은 GitHub 공개 활동으로 만든 가상의 값이며, 실제 투자와 관계없습니다.
 
@@ -23,6 +23,18 @@ GitHub 아이디를 입력하면 최근 1년 활동을 분석해 주식처럼 �
 | ![현재가 화면](docs/images/price.png) | ![1년 차트 화면](docs/images/chart.png) |
 | **기여 내역** | **급등 구간** |
 | ![기여 내역 화면](docs/images/contributions.png) | ![급등 구간 화면](docs/images/move.png) |
+
+![리포트 화면](docs/images/report.png)
+
+## README 카드
+
+리포트 화면에서 복사한 코드를 README에 붙이면 이런 카드가 보입니다. 화이트와 블랙 가운데 고를 수 있고, 주가가 바뀌면 카드도 따라 바뀝니다.
+
+[![Gitsdaq 카드](https://gitsdaq.vercel.app/card/ahin042?theme=light)](https://gitsdaq.vercel.app/#/ahin042/price)
+
+```md
+![Gitsdaq](https://gitsdaq.vercel.app/card/내아이디?theme=light)
+```
 
 ## 주가가 정해지는 방식
 
