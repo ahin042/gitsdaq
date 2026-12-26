@@ -1,0 +1,69 @@
+.move {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) min(560px, 44vw);
+  gap: 32px;
+  padding: 49px var(--page-padding) 40px;
+}
+
+.move h1 {
+  margin-left: -2px;
+  font-size: clamp(32px, 3.75vw, 48px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  white-space: pre-line;
+}
+
+.move-rate {
+  min-height: 210px;
+  margin-top: 60px;
+}
+
+.move-rate strong {
+  display: block;
+  margin-left: -0.06em;
+  font-size: min(168px, calc(min(560px, 50vw - var(--page-padding) - 16px) / var(--text-width)));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.move-period {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.move-candles {
+  width: 100%;
+  margin-top: 30px;
+  overflow: visible;
+}
+
+@media (width < 900px) {
+  .move {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding-top: 40px;
+  }
+
+  .move-rate {
+    min-height: 0;
+    margin: 20px 0 12px;
+  }
+
+  .move-rate strong {
+    font-size: min(140px, calc((100vw - 2 * var(--page-padding)) / var(--text-width)));
+  }
+
+  .move-period {
+    font-size: 18px;
+  }
+
+  .move-candles {
+    max-height: 340px;
+    margin-top: 0;
+  }
+}
