@@ -1,5 +1,7 @@
 # Gitsdaq (깃스닥)
 
+**내 깃허브가 주식이라면**
+
 GitHub 아이디를 입력하면 최근 1년 활동을 분석해 주식처럼 보여주는 웹사이트입니다.
 
 **[gitsdaq.vercel.app](https://gitsdaq.vercel.app)에서 내 주가 보기**
