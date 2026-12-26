@@ -1,0 +1,39 @@
+.card-colors {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--card-toggle-border);
+  font-size: 16px;
+}
+
+.card-colors legend,
+.card-colors input {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+
+.card-colors label {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  background: var(--card-action-fg);
+  color: var(--card-action-bg);
+  cursor: pointer;
+}
+
+.card-colors label:has(:checked) {
+  background: var(--card-action-bg);
+  color: var(--card-action-fg);
+  font-weight: 600;
+}
+
+.card-colors:has(:focus-visible) {
+  outline: 3px solid var(--theme-fg);
+  outline-offset: 3px;
+}
