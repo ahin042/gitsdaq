@@ -32,15 +32,27 @@ public class ContributionHistoryService {
         this.clock = clock;
     }
 
-    // 한 번에 1년까지만 조회할 수 있어 최근 1년과 그 이전 120일을 나눠 동시에 조회한다
+    // 달력 기간과 그 이전 120일을 동시에 조회한다
     public ContributionHistory load(GitHubLogin login) {
         LocalDate to = LocalDate.now(clock);
-        LocalDate from = to.minusYears(1).plusDays(1);
+        LocalDate from = ContributionCalendar.firstDay(to);
         CompletableFuture<Earlier> earlierTask = CompletableFuture.supplyAsync(() -> loadEarlier(login, from), executor);
-        ContributionPeriod recent = client.fetch(login, from, to);
+        ContributionPeriod recent = loadCalendar(login, from, to);
         Earlier earlier = join(earlierTask);
         return new ContributionHistory(
                 recent.profile(), from, to, recent.totals(), recent.days(), earlier.days(), earlier.hasEarlier());
+    }
+
+    // 한 번에 1년까지만 조회할 수 있어 1년을 넘는 앞쪽 며칠은 따로 조회해 합친다
+    private ContributionPeriod loadCalendar(GitHubLogin login, LocalDate from, LocalDate to) {
+        LocalDate yearStart = to.minusYears(1).plusDays(1);
+        if (!from.isBefore(yearStart)) {
+            return client.fetch(login, from, to);
+        }
+        CompletableFuture<ContributionPeriod> firstDays = CompletableFuture.supplyAsync(
+                () -> client.fetch(login, from, yearStart.minusDays(1)), executor);
+        ContributionPeriod year = client.fetch(login, yearStart, to);
+        return join(firstDays).followedBy(year);
     }
 
     private Earlier loadEarlier(GitHubLogin login, LocalDate from) {
@@ -51,7 +63,7 @@ public class ContributionHistoryService {
     }
 
     // 다른 스레드에서 난 오류도 원래 종류 그대로 던져야 알맞은 응답으로 바뀐다
-    private static Earlier join(CompletableFuture<Earlier> task) {
+    private static <T> T join(CompletableFuture<T> task) {
         try {
             return task.join();
         } catch (CompletionException exception) {
