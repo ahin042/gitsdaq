@@ -6,6 +6,8 @@ GitHub 아이디를 입력하면 최근 1년 활동을 분석해 주식처럼 �
 
 > 주가와 투자의견은 GitHub 공개 활동으로 만든 가상의 값이며, 실제 투자와 관계없습니다.
 
+![첫 화면](docs/images/home.png)
+
 ## 이용 흐름
 
 1. GitHub 아이디를 입력합니다. 로그인은 필요 없습니다.
@@ -13,6 +15,14 @@ GitHub 아이디를 입력하면 최근 1년 활동을 분석해 주식처럼 �
 3. 기여 내역과 가장 크게 움직인 구간을 확인합니다.
 4. 투자의견이 담긴 리포트를 봅니다.
 5. 내 GitHub README에 붙일 카드 코드를 복사합니다.
+
+## 화면
+
+| 현재가 | 1년 차트 |
+| --- | --- |
+| ![현재가 화면](docs/images/price.png) | ![1년 차트 화면](docs/images/chart.png) |
+| **기여 내역** | **급등 구간** |
+| ![기여 내역 화면](docs/images/contributions.png) | ![급등 구간 화면](docs/images/move.png) |
 
 ## 주가가 정해지는 방식
 
@@ -55,7 +65,7 @@ GitHub GraphQL API의 `user.contributionsCollection`을 서버에서 호출합�
 - GitHub 프로필에 공개된 활동만 사용하고, 사용자에게 로그인이나 권한을 요구하지 않습니다.
 - 코드 내용과 이메일은 가져오지 않습니다.
 - GitHub에 글을 쓰거나 설정을 바꾸지 않고 읽기만 합니다.
-- 데이터베이스에 저장하지 않습니다. 같은 요청을 반복하지 않도록 잠시 캐시에만 둡니다.
+- 데이터베이스에 저장하지 않습니다. 같은 요청을 반복하지 않도록 서버에 최대 1시간, 배포한 곳의 캐시에 최대 7일 동안만 둡니다.
 - API 토큰은 서버의 환경 변수 `GITHUB_TOKEN`으로만 읽고, 브라우저로 보내지 않습니다.
 
 ## 폴더 구조
@@ -64,3 +74,34 @@ GitHub GraphQL API의 `user.contributionsCollection`을 서버에서 호출합�
 | --- | --- |
 | `backend/` | GitHub 활동 조회와 주가 계산 API (Java, Spring Boot) |
 | `frontend/` | 결과 화면 (React, TypeScript, Vite) |
+
+## 직접 실행하기
+
+Java 21과 Node.js가 필요합니다.
+
+1. [GitHub 토큰](https://github.com/settings/tokens)을 만듭니다. 공개 정보만 읽으므로 권한은 고르지 않아도 됩니다.
+2. `.env.example`을 `.env`로 복사하고 `GITHUB_TOKEN`에 토큰을 넣습니다.
+3. 서버를 켭니다.
+
+   ```bash
+   set -a && source .env && set +a && ./backend/gradlew -p backend bootRun
+   ```
+
+4. 다른 터미널에서 화면을 켜고 http://localhost:5173 을 엽니다.
+
+   ```bash
+   npm --prefix frontend ci && npm --prefix frontend run dev
+   ```
+
+테스트는 이렇게 실행합니다.
+
+```bash
+./backend/gradlew -p backend test && npm --prefix frontend test
+```
+
+## 배포하기
+
+Vercel에 저장소를 연결하면 [vercel.json](vercel.json)에 적은 대로 배포됩니다. 프로젝트의 환경 변수에 `GITHUB_TOKEN`을 넣어야 합니다.
+
+- 화면은 `frontend/`를 빌드해 보여줍니다.
+- `/api`와 `/card`는 [backend/Dockerfile](backend/Dockerfile)로 만든 서버가 응답합니다.
