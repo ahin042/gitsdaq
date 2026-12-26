@@ -2,6 +2,7 @@ import type { Profile, StockAnalysis } from '../../api/types.ts'
 import { PriceLine } from '../../chart/PriceLine.tsx'
 import { fitStyle } from '../../text/fit.ts'
 import { percent, won } from '../../text/format.ts'
+import { RisingText } from '../../text/RisingText.tsx'
 import './PricePage.css'
 
 export function PricePage({ profile, analysis }: { profile: Profile; analysis: StockAnalysis }) {
@@ -11,7 +12,7 @@ export function PricePage({ profile, analysis }: { profile: Profile; analysis: S
       <h1>
         <span className="price-owner">@{profile.login}의 현재가</span>
         <strong className="price-current" style={fitStyle(price)}>
-          {price}
+          <RisingText text={price} durationMs={800} />
         </strong>
       </h1>
       <p className="price-change">{changeText(analysis.price.returnRate)}</p>

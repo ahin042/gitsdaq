@@ -11,6 +11,7 @@
   display: block;
   font-size: 28px;
   font-weight: 500;
+  animation: rise 500ms ease-out backwards;
 }
 
 .price-current {
@@ -27,6 +28,7 @@
   margin-top: 13px;
   font-size: 28px;
   font-weight: 500;
+  animation: rise 500ms ease-out 900ms backwards;
 }
 
 /* 글자 바로 아래부터 화면 끝까지 채우고 탭 뒤에 깔린다 */
@@ -38,6 +40,14 @@
   width: 100%;
   height: calc(100% - 400px);
   overflow: visible;
+}
+
+.price-line-area {
+  animation: fade-paint 600ms ease-out 1500ms backwards;
+}
+
+.price-line-stroke {
+  animation: draw 1500ms ease-in-out 500ms backwards;
 }
 
 @media (width < 900px) {

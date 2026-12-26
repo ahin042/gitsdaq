@@ -23,8 +23,9 @@ export function PriceLine({ className, prices }: PriceLineProps) {
 
   return (
     <svg className={className} viewBox={`0 0 ${SIZE} ${SIZE}`} preserveAspectRatio="none" aria-hidden="true">
-      <path d={`M${line}V${SIZE}H0Z`} fill="var(--theme-area)" />
+      <path className="price-line-area" d={`M${line}V${SIZE}H0Z`} fill="var(--theme-area)" />
       <path
+        className="price-line-stroke"
         d={`M${line}`}
         fill="none"
         stroke="currentcolor"
