@@ -85,6 +85,39 @@
   font-weight: 600;
 }
 
+.home-form button:disabled {
+  cursor: progress;
+}
+
+/* 기다리는 동안 입력칸 아래로 선이 지나간다 */
+.home-form[aria-busy='true'] {
+  position: relative;
+}
+
+.home-form[aria-busy='true']::after {
+  position: absolute;
+  right: -2px;
+  bottom: -14px;
+  left: -2px;
+  height: 4px;
+  background: linear-gradient(var(--color-up) 0 0) 0 / 30% 100% no-repeat;
+  content: '';
+  animation: home-progress 1s ease-in-out infinite alternate;
+}
+
+@keyframes home-progress {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-form[aria-busy='true']::after {
+    background-size: 100% 100%;
+    animation: none;
+  }
+}
+
 .home-error {
   margin-top: 12px;
   color: var(--color-up);
@@ -111,5 +144,31 @@
 @media (width < 900px) {
   .home-candles {
     display: none;
+  }
+
+  .home-main {
+    padding-top: 48px;
+  }
+
+  .home-title {
+    margin-left: -2px;
+  }
+
+  .home-description {
+    margin-top: 24px;
+    font-size: 18px;
+  }
+
+  .home-form {
+    height: 60px;
+    font-size: 18px;
+  }
+
+  .home-field {
+    padding: 0 14px;
+  }
+
+  .home-form button {
+    padding: 0 18px;
   }
 }
