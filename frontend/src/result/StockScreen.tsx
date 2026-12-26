@@ -23,6 +23,6 @@ export function StockScreen({ screen, profile, analysis }: StockScreenProps) {
     case 'move':
       return <MovePage section={analysis.section} />
     case 'report':
-      return <ReportPage analysis={analysis} />
+      return <ReportPage profile={profile} analysis={analysis} />
   }
 }
