@@ -1,0 +1,22 @@
+.average-legend {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 15px;
+  list-style: none;
+}
+
+.average-legend li {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.average-legend li::before {
+  width: 10px;
+  height: 10px;
+  background: var(--legend-color);
+  content: '';
+}
