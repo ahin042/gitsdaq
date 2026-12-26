@@ -1,0 +1,44 @@
+.status {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.status-main {
+  padding: 60px var(--page-padding);
+}
+
+.status-main h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.status-main p {
+  margin-top: 24px;
+  color: var(--theme-muted);
+  font-size: 20px;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  align-items: center;
+  margin-top: 40px;
+  font-size: 16px;
+}
+
+.status-actions button {
+  padding: 14px 28px;
+  border: 0;
+  background: var(--theme-button-bg);
+  color: var(--theme-button-fg);
+  font-weight: 600;
+}
+
+.status-actions a {
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
