@@ -17,6 +17,9 @@ node_modules/
 /frontend/dist/
 /frontend/coverage/
 .vite/
+
+# 배포
+.vercel/
 *.tsbuildinfo
 
 # 로그
