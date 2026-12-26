@@ -1,0 +1,14 @@
+.rising-text-label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.rising-text span {
+  --rise: 60px;
+
+  display: inline-block;
+  animation: rise calc(var(--step) * 2) ease-out calc(var(--step) * var(--index)) backwards;
+}
