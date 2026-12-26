@@ -38,6 +38,8 @@
 /* 카드가 오기 전에도 자리를 지켜 아래 버튼이 움직이지 않게 한다 */
 .card-preview {
   aspect-ratio: 560 / 446;
+  --rise: 60px;
+  animation: rise 600ms ease-out 800ms backwards;
 }
 
 .card-preview img {
@@ -55,6 +57,7 @@
   gap: 12px;
   height: 56px;
   margin-top: 20px;
+  animation: rise 500ms ease-out 1400ms backwards;
 }
 
 .card-actions button {
@@ -76,6 +79,11 @@
   border-color: var(--card-copied-border);
   background: var(--card-copied-bg);
   color: var(--card-copied-fg);
+  animation: press 500ms ease-out;
+}
+
+.card-guide {
+  animation: rise 500ms ease-out 1550ms backwards;
 }
 
 .card-code {
@@ -102,6 +110,18 @@
   padding: 0;
   font-size: 16px;
   list-style: none;
+}
+
+.card-steps li {
+  animation: fade 350ms ease-out 400ms backwards;
+}
+
+.card-steps li:nth-child(2) {
+  animation-delay: 650ms;
+}
+
+.card-steps li:nth-child(3) {
+  animation-delay: 900ms;
 }
 
 .card-steps a {

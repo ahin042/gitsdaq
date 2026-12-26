@@ -34,7 +34,7 @@ export function CardPanel({ login, opinion }: { login: string; opinion: Opinion 
           {copied ? '복사했습니다' : 'GitHub 포트폴리오에 추가하기'}
         </button>
       </div>
-      <div aria-live="polite">
+      <div className="card-guide" aria-live="polite">
         {copied ? (
           <ol className="card-steps">
             <li>
