@@ -80,7 +80,7 @@ class StockAnalyzerTest {
     private static ContributionHistory history(List<DailyContribution> days, boolean hasEarlier) {
         return new ContributionHistory(
                 new GitHubProfile("octocat", null, "https://avatars.test/1"),
-                days.getFirst().date(), TODAY, new ContributionTotals(0, 0, 0, 0, 0), days, List.of(), hasEarlier);
+                days.getFirst().date(), TODAY, new ContributionTotals(0, 0, 0, 0, 0, 0), days, List.of(), hasEarlier);
     }
 
     private static List<DailyContribution> emptyDays() {

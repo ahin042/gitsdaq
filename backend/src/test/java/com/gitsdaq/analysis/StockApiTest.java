@@ -74,6 +74,6 @@ class StockApiTest {
                 new DailyContribution(TODAY.minusDays(1), yesterday), new DailyContribution(TODAY, today));
         return new ContributionHistory(
                 new GitHubProfile("octocat", null, "https://avatars.test/1"),
-                TODAY.minusDays(1), TODAY, new ContributionTotals(2, 0, 0, 0, 0), days, List.of(), false);
+                TODAY.minusDays(1), TODAY, new ContributionTotals(2, 0, 0, 0, 0, 0), days, List.of(), false);
     }
 }

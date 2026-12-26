@@ -26,6 +26,7 @@ public class GitHubContributionClient {
                   totalPullRequestReviewContributions
                   totalIssueContributions
                   totalRepositoryContributions
+                  restrictedContributionsCount
                   contributionCalendar {
                     weeks {
                       contributionDays {
@@ -74,7 +75,8 @@ public class GitHubContributionClient {
                         collection.totalPullRequestContributions(),
                         collection.totalPullRequestReviewContributions(),
                         collection.totalIssueContributions(),
-                        collection.totalRepositoryContributions()),
+                        collection.totalRepositoryContributions(),
+                        collection.restrictedContributionsCount()),
                 days);
     }
 }

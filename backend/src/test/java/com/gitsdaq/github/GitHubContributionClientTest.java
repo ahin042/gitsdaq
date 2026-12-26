@@ -53,6 +53,7 @@ class GitHubContributionClientTest {
                     "totalPullRequestReviewContributions": 3,
                     "totalIssueContributions": 2,
                     "totalRepositoryContributions": 1,
+                    "restrictedContributionsCount": 6,
                     "contributionCalendar": {"weeks": [
                       {"contributionDays": [
                         {"date": "2026-12-23", "contributionCount": 9},
@@ -67,7 +68,7 @@ class GitHubContributionClientTest {
         ContributionPeriod period = client.fetch(LOGIN, FROM, TO);
 
         assertThat(period.profile()).isEqualTo(new GitHubProfile("octocat", null, "https://avatars.test/1"));
-        assertThat(period.totals()).isEqualTo(new ContributionTotals(5, 4, 3, 2, 1));
+        assertThat(period.totals()).isEqualTo(new ContributionTotals(5, 4, 3, 2, 1, 6));
         assertThat(period.days()).containsExactly(
                 new DailyContribution(LocalDate.of(2026, 12, 24), 7),
                 new DailyContribution(LocalDate.of(2026, 12, 25), 0),

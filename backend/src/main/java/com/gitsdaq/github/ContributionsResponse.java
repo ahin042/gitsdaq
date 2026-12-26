@@ -15,6 +15,7 @@ record ContributionsResponse(User user) {
             int totalPullRequestReviewContributions,
             int totalIssueContributions,
             int totalRepositoryContributions,
+            int restrictedContributionsCount,
             Calendar contributionCalendar) {
     }
 

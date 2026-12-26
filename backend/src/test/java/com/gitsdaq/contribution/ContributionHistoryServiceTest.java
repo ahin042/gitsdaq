@@ -29,14 +29,14 @@ class ContributionHistoryServiceTest {
     void 최근_1년과_이전_120일을_나눠_조회한다() {
         LocalDate today = LocalDate.of(2026, 12, 26);
         LocalDate from = LocalDate.of(2025, 12, 27);
-        var recentTotals = new ContributionTotals(5, 4, 3, 2, 1);
+        var recentTotals = new ContributionTotals(5, 4, 3, 2, 1, 6);
         var recentDay = new DailyContribution(today, 3);
         var previousDay = new DailyContribution(from.minusDays(1), 2);
         when(client.fetch(LOGIN, from, today))
                 .thenReturn(new ContributionPeriod(PROFILE, recentTotals, List.of(recentDay)));
         when(client.fetch(LOGIN, from.minusDays(120), from.minusDays(1)))
                 .thenReturn(new ContributionPeriod(
-                        PROFILE, new ContributionTotals(9, 9, 9, 9, 9), List.of(previousDay)));
+                        PROFILE, new ContributionTotals(9, 9, 9, 9, 9, 9), List.of(previousDay)));
 
         ContributionHistory history = serviceAt("2026-12-26T03:00:00Z").load(LOGIN);
 
@@ -48,7 +48,7 @@ class ContributionHistoryServiceTest {
     @Test
     void 오늘은_한국_날짜로_정한다() {
         when(client.fetch(eq(LOGIN), any(), any()))
-                .thenReturn(new ContributionPeriod(PROFILE, new ContributionTotals(0, 0, 0, 0, 0), List.of()));
+                .thenReturn(new ContributionPeriod(PROFILE, new ContributionTotals(0, 0, 0, 0, 0, 0), List.of()));
 
         ContributionHistory history = serviceAt("2026-12-26T15:30:00Z").load(LOGIN);
 
@@ -59,7 +59,7 @@ class ContributionHistoryServiceTest {
     void 이전_기간이_기여_없이_시작하면_더_앞선_기여가_있는지_확인한다() {
         LocalDate previousFrom = LocalDate.of(2025, 8, 29);
         when(client.fetch(eq(LOGIN), any(), any())).thenReturn(new ContributionPeriod(
-                PROFILE, new ContributionTotals(0, 0, 0, 0, 0), List.of(new DailyContribution(previousFrom, 0))));
+                PROFILE, new ContributionTotals(0, 0, 0, 0, 0, 0), List.of(new DailyContribution(previousFrom, 0))));
         when(earlierClient.existsBefore(LOGIN, previousFrom)).thenReturn(true);
 
         assertThat(serviceAt("2026-12-26T03:00:00Z").load(LOGIN).hasEarlier()).isTrue();

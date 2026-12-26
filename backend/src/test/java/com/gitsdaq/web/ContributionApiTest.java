@@ -40,7 +40,7 @@ class ContributionApiTest {
         LocalDate day = LocalDate.of(2026, 12, 26);
         when(histories.get(new GitHubLogin("octocat"))).thenReturn(new ContributionHistory(
                 new GitHubProfile("octocat", "Octo", "https://avatars.test/1"),
-                day, day, new ContributionTotals(5, 4, 3, 2, 1),
+                day, day, new ContributionTotals(5, 4, 3, 2, 1, 6),
                 List.of(new DailyContribution(day, 7)), List.of(), false));
 
         mvc.perform(get("/api/users/octocat/contributions"))

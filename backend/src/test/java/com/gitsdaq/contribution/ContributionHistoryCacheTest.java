@@ -20,7 +20,7 @@ class ContributionHistoryCacheTest {
     private static final LocalDate DAY = LocalDate.of(2026, 12, 26);
     private static final ContributionHistory HISTORY = new ContributionHistory(
             new GitHubProfile("octocat", null, "https://avatars.test/1"),
-            DAY, DAY, new ContributionTotals(0, 0, 0, 0, 0), List.of(), List.of(), false);
+            DAY, DAY, new ContributionTotals(0, 0, 0, 0, 0, 0), List.of(), List.of(), false);
 
     private final ContributionHistoryService service = mock();
     private final ContributionHistoryCache cache = new ContributionHistoryCache(service);
