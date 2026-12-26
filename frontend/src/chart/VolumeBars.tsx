@@ -1,5 +1,8 @@
+import type { CSSProperties } from 'react'
 import type { WeeklyCandle } from '../api/types.ts'
+import { indexStyle } from '../motion/indexStyle.ts'
 import { BODY_RATIO, bodyWidth, isRising, MAX_BODY_WIDTH } from './scale.ts'
+import './chartMotion.css'
 
 interface VolumeBarsProps {
   className?: string
@@ -17,6 +20,7 @@ export function VolumeBars({ className, candles, height, label }: VolumeBarsProp
   return (
     <svg
       className={className}
+      style={{ '--count': candles.length } as CSSProperties}
       viewBox={`0 0 ${candles.length} ${height}`}
       preserveAspectRatio="none"
       role="img"
@@ -27,6 +31,8 @@ export function VolumeBars({ className, candles, height, label }: VolumeBarsProp
         return (
           <rect
             key={candle.from}
+            className="bar"
+            style={indexStyle(index)}
             x={index + 0.5 - width / 2}
             y={height - barHeight}
             width={width}
