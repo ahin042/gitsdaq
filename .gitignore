@@ -1,0 +1,32 @@
+# 환경 변수와 비밀 값
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+
+# 백엔드 (Gradle, Java)
+.gradle/
+/backend/build/
+/backend/bin/
+/backend/out/
+*.class
+hs_err_pid*
+
+# 프론트엔드 (Node, Vite)
+node_modules/
+/frontend/dist/
+/frontend/coverage/
+.vite/
+*.tsbuildinfo
+
+# 로그
+*.log
+
+# 에디터와 운영체제
+.idea/
+*.iml
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
