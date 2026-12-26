@@ -19,6 +19,7 @@
   color: var(--color-muted);
   font-size: 28px;
   font-weight: 500;
+  animation: rise 500ms ease-out backwards;
 }
 
 .contributions-total {
@@ -34,6 +35,7 @@
 .contributions-days {
   margin-top: 14px;
   font-size: 22px;
+  animation: rise 500ms ease-out 500ms backwards;
 }
 
 .contributions-breakdown {
@@ -45,6 +47,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
+  --rise: 16px;
+  animation: rise 400ms ease-out calc(300ms + var(--index) * 100ms) backwards;
 }
 
 /* 비공개 기여까지 여섯 줄이면 간격을 줄여 막대와 겹치지 않게 한다 */
@@ -80,6 +84,7 @@
   font-weight: 600;
   white-space: nowrap;
   transform: translateX(-50%);
+  animation: fade 350ms ease-out 1900ms backwards;
 }
 
 .contributions-bars {
@@ -87,6 +92,10 @@
   width: 100%;
   height: 210px;
   margin-bottom: 10px;
+  --bar-start: 600ms;
+  --bar-step: 26ms;
+  --bar-spread: 1000ms;
+  --bar-duration: 400ms;
 }
 
 @media (width < 900px) {

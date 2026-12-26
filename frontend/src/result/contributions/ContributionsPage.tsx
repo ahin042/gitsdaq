@@ -1,8 +1,10 @@
 import type { ContributionStats, StockAnalysis, WeeklyCandle } from '../../api/types.ts'
 import { MonthAxis } from '../../chart/MonthAxis.tsx'
 import { VolumeBars } from '../../chart/VolumeBars.tsx'
+import { indexStyle } from '../../motion/indexStyle.ts'
 import { fitStyle } from '../../text/fit.ts'
 import { count } from '../../text/format.ts'
+import { RisingText } from '../../text/RisingText.tsx'
 import { isListedThisYear } from '../period.ts'
 import { breakdownOf } from './breakdown.ts'
 import './ContributionsPage.css'
@@ -21,14 +23,14 @@ export function ContributionsPage({ analysis }: { analysis: StockAnalysis }) {
               {isListedThisYear(analysis) ? '올해' : '1년 동안'} 기여한 횟수
             </span>
             <strong className="contributions-total" style={fitStyle(total)}>
-              {total}
+              <RisingText text={total} durationMs={600} />
             </strong>
           </h1>
           <p className="contributions-days">{daysText(contributions, listedOn !== null)}</p>
         </div>
         <dl className="contributions-breakdown">
-          {breakdownOf(totals).map(({ label, value }) => (
-            <div key={label}>
+          {breakdownOf(totals).map(({ label, value }, index) => (
+            <div key={label} style={indexStyle(index)}>
               <dt>{label}</dt>
               <dd>{value}</dd>
             </div>
