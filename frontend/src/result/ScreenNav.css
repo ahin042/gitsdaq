@@ -35,3 +35,31 @@
   font-weight: 600;
   text-decoration: none;
 }
+
+@media (width < 900px) {
+  .screen-nav {
+    padding-bottom: 24px;
+    font-size: 15px;
+  }
+
+  .screen-tabs {
+    flex-wrap: nowrap;
+    gap: 14px;
+    justify-content: space-between;
+    width: 100%;
+    white-space: nowrap;
+  }
+
+  .screen-next {
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+@media (width < 360px) {
+  .screen-tabs {
+    gap: 8px;
+    font-size: 13px;
+  }
+}
